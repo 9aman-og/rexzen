@@ -329,9 +329,9 @@ jobs:
               encoded.append(content)
           archive = base64.b64decode(b''.join(b''.join(encoded).split()), validate=True)
           assert hashlib.sha256(archive).hexdigest() == manifest['archive_sha256']
-          assert hashlib.sha256(archive).hexdigest() == '6b01bbcd724b67a377c417d032b890e6b6fd178ed5f23d32ae3ef2ab5732b4ff', 'App source checksum mismatch'
+          assert hashlib.sha256(archive).hexdigest() == 'c344b3155d7971aae44b99ecf3f78e5bfc52ceb5e649e9bb79c3df361b446b8e', 'App source checksum mismatch'
           with zipfile.ZipFile(io.BytesIO(archive)) as source:
-              assert len(source.infolist()) < 370
+              assert len(source.infolist()) < 400
               large_files = {'apps/assistant/vendor/pdf.worker.min.mjs':2500000, 'apps/assistant/vendor/pdf.min.mjs':2500000,
                              'apps/assistant/vendor/wllama/wllama.wasm':3000000,
                              'apps/rexzen/assets/site/devices/aero-locket-screen.glb':1250000,
@@ -395,10 +395,6 @@ jobs:
           expected = association[0]['target']['sha256_cert_fingerprints'][0].replace(':', '').lower()
           assert signing['certificate_sha256'] == expected and signing['signature_verified']
           PYTHON
-      - name: Include the Rexzen Neural research release
-        run: python3 scripts/publish_bci_research.py public-research/bci _root_site
-      - name: Include the D4096 research track
-        run: python3 scripts/publish_dense_research.py public-research/dense-4096 _root_site
       - name: Upload public website
         uses: actions/upload-pages-artifact@5f327015a708106f6f1b7c9a633901af30fe80cb # Supports the explicit hidden-file input
         with:
