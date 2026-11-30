@@ -1,111 +1,142 @@
 <main id="main" class="rh-home" tabindex="-1">
   <section class="rh-hero" aria-labelledby="page-title">
     <div class="rh-wrap rh-hero-inner">
-      <div class="rh-intro" data-rx-entrance>
-        <p class="rh-label">Rexzen</p>
-        <h1 id="page-title">Make humans<br> superhuman.</h1>
-        <p class="rh-lead">We build Aero, a personal AI agent that keeps context across your work. Our research explores how that intelligence could extend into devices and physical environments.</p>
-        <div class="rh-actions">
-          <a class="rh-button" href="/aero/">Open Aero</a>
-          <a class="rh-link" href="/research/">Explore research</a>
-        </div>
+      <h1 id="page-title">
+        <span class="rh-line"><span data-rx-entrance="line">Make humans</span></span>
+        <span class="rh-line"><span data-rx-entrance="line">superhuman.</span></span>
+      </h1>
+      <p class="rh-lead" data-rx-entrance>Aero is a personal AI agent that remembers your work across conversations and models. We’re exploring how it could help through devices, too.</p>
+      <div class="rh-actions" data-rx-entrance>
+        <a class="rh-button" href="/aero/" data-rx-fill><span>Open Aero</span></a>
+        <a class="rh-link" href="#home-devices">Explore the devices</a>
       </div>
     </div>
+    <figure class="rh-hero-art">
+      <img src="/images/rexzen-device-concepts.webp" width="1600" height="901"
+           alt="Concept illustration of black Aero glasses, a metallic Locket and a black Neural cap"
+           fetchpriority="high" decoding="async" data-rx-entrance="image">
+      <figcaption>Aero glasses, Locket and Neural cap <span>Concept illustration</span></figcaption>
+    </figure>
   </section>
 
-  <nav class="rh-featured" aria-label="Featured work" data-rx-reveal>
+  <nav class="rh-featured" aria-label="On this page">
     <div class="rh-wrap rh-featured-list">
-      <a href="/focus/"><span>Software</span><strong>Aero workspace</strong></a>
-      <a href="/eos/"><span>Research</span><strong>EOS</strong></a>
-      <a href="/research/bci/"><span>Neural interfaces</span><strong>Rexzen Neural</strong></a>
+      <a href="#home-aero">Aero workspace</a>
+      <a href="#home-devices">Device prototypes</a>
+      <a href="#home-research">Rexzen research</a>
     </div>
   </nav>
 
-  <section class="rh-wrap rh-section" aria-labelledby="workspace-title" data-rx-reveal>
-    <div class="rh-product">
-      <div class="rh-product-copy">
-        <p class="rh-label">Available now</p>
-        <h2 id="workspace-title">Aero</h2>
-        <p>Keep your project in one place. Use the files you choose. Switch models without starting over.</p>
-        <div class="rh-actions">
-          <a class="rh-button rh-button-outline" href="/focus/">How Aero works</a>
-          <a class="rh-link" href="/aero/download/">Get Aero</a>
+  <section class="rh-wrap rh-section rh-product" id="home-aero" aria-labelledby="workspace-title">
+    <div class="rh-section-copy" data-rx-reveal>
+      <h2 id="workspace-title">Keep working, even when you switch models.</h2>
+      <p>Aero uses the conversations, files and memories you choose. You decide what it remembers and which tasks or reminders to save.</p>
+      <div class="rh-actions">
+        <a class="rh-button rh-button-dark" href="/focus/" data-rx-fill><span>How Aero works</span></a>
+        <a class="rh-link" href="/aero/download/">Get Aero</a>
+      </div>
+    </div>
+    <figure class="rh-flow" data-rx-reveal>
+      <figcaption><img src="/brand/aero-mark.svg" width="26" height="26" alt=""> How Aero uses your context</figcaption>
+      <ol class="rh-flow-track" data-rx-trace>
+        <li>
+          <h3>Bring context</h3>
+          <p>Choose the files and memories that help.</p>
+        </li>
+        <li>
+          <h3>Choose a model</h3>
+          <p>Keep the conversation when you switch.</p>
+        </li>
+        <li>
+          <h3>Review changes</h3>
+          <p>Save a task or reminder when you’re ready.</p>
+        </li>
+      </ol>
+    </figure>
+  </section>
+
+  <section class="rh-devices" id="home-devices" aria-labelledby="home-devices-title">
+    <div class="rh-wrap rh-section">
+      <div class="rh-section-head" data-rx-reveal>
+        <h2 id="home-devices-title">Aero beyond the screen</h2>
+        <p>Three digital prototypes explore how you could use Aero without opening a phone.</p>
+      </div>
+      <div class="rh-device-grid">
+        <article class="rh-device" data-rx-reveal>
+          <a class="rh-device-art" href="/devices/#glasses" aria-label="Explore the Aero Glasses design">
+            <img src="/assets/site/devices/aero-glasses-r02.webp" width="900" height="690"
+                 alt="Aero Glasses prototype with thin graphite rims and clear lenses" loading="lazy" decoding="async">
+          </a>
+          <div class="rh-device-copy">
+            <h3>Aero Glasses</h3>
+            <p>See your work and ask Aero for help while keeping your hands free.</p>
+            <a class="rh-link" href="/devices/#glasses">Explore the glasses</a>
+          </div>
+        </article>
+        <article class="rh-device" data-rx-reveal>
+          <a class="rh-device-art" href="/devices/#screen" aria-label="Explore the Aero Locket design">
+            <img src="/assets/site/devices/locket-screen-watch-closed.webp" width="900" height="690"
+                 alt="Silver Aero Locket prototype with its metal lid closed on a wrist strap" loading="lazy" decoding="async">
+          </a>
+          <div class="rh-device-copy">
+            <h3>Aero Locket</h3>
+            <p>A small voice and display device designed for a wrist strap, clip or pendant.</p>
+            <a class="rh-link" href="/devices/#screen">Explore the Locket</a>
+          </div>
+        </article>
+        <article class="rh-device" data-rx-reveal>
+          <div class="rh-device-art rh-cap" id="home-cap-view" data-rx-cap>
+            <img src="/research/bci/dense-4096/black-cap-shell.webp" width="1152" height="810"
+                 alt="Exterior of the black D4096 Neural cap prototype" loading="lazy" decoding="async" data-cap-shell>
+            <img src="/research/bci/dense-4096/black-cap-array.webp" width="1152" height="810"
+                 alt="Proposed electrode layout of the D4096 Neural cap" loading="lazy" decoding="async"
+                 data-cap-array hidden>
+          </div>
+          <div class="rh-device-copy">
+            <h3>Neural cap</h3>
+            <p>D4096 explores deliberate input to software using scalp EEG.</p>
+            <div class="rh-device-actions">
+              <a class="rh-link" href="/research/bci/dense-4096/">Explore D4096</a>
+              <button class="rh-cap-toggle" type="button" data-rx-cap-toggle aria-controls="home-cap-view"
+                      aria-pressed="false" hidden>Electrode layout</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="rh-direction"><a class="rh-link" href="/vision/">See the longer-term vision</a> for personal robots and spatial interfaces.</p>
+    </div>
+  </section>
+
+  <section class="rh-research" id="home-research" aria-labelledby="home-research-title">
+    <div class="rh-wrap rh-section">
+      <div class="rh-section-head" data-rx-reveal>
+        <h2 id="home-research-title">Research at 2πarc</h2>
+        <p>We study how models remember useful information and adapt when their environments change.</p>
+      </div>
+      <div class="rh-research-grid">
+        <figure class="rh-research-figure" data-rx-reveal>
+          <a href="/rex-wm/#release" aria-label="View the Rex-WM Micro release">
+            <img src="/images/rex-recorded-v22-poster.jpg" width="1600" height="900"
+                 alt="Recorded Rex-WM Micro simulation showing a model adjusting its motion prediction" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Rex-WM Micro · Recorded simulation</figcaption>
+        </figure>
+        <div class="rh-research-links">
+          <article data-rx-reveal>
+            <h3><a href="/rex-wm/#release">Rex-WM Micro</a></h3>
+            <p>A small CPU model that adapts when simulated motion changes.</p>
+          </article>
+          <article data-rx-reveal>
+            <h3><a href="/eos/">EOS</a></h3>
+            <p>Research on when a model should revise what it has learned.</p>
+          </article>
+          <article data-rx-reveal>
+            <h3><a href="/research/bci/">Rexzen Neural</a></h3>
+            <p>Non-invasive interfaces for deliberate input.</p>
+          </article>
+          <a class="rh-link rh-all-research" href="/research/">All research and manuscripts</a>
         </div>
       </div>
-      <div class="rh-product-details">
-        <p>Conversations that continue across models.</p>
-        <p>Memory you can review, edit and delete.</p>
-        <p>Tasks and reminders you choose to save.</p>
-        <a class="rh-link" href="/aero/">Open your workspace</a>
-      </div>
     </div>
-    <div class="rh-feature-grid">
-      <article>
-        <span class="rh-index" aria-hidden="true">01</span>
-        <h3>Your context</h3>
-        <p>Choose what Aero can use.</p>
-      </article>
-      <article>
-        <span class="rh-index" aria-hidden="true">02</span>
-        <h3>Your model</h3>
-        <p>Change models in the same workspace.</p>
-      </article>
-      <article>
-        <span class="rh-index" aria-hidden="true">03</span>
-        <h3>Your call</h3>
-        <p>Review what Aero wants to save.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="rh-roadmap" aria-labelledby="home-devices-title" data-rx-reveal>
-    <div class="rh-wrap rh-section">
-      <div class="rh-section-head">
-        <div><p class="rh-label">Where we’re headed</p><h2 id="home-devices-title">Aero in the physical world</h2></div>
-        <p>Keep the same agent as you move between your workspace and the devices around you.</p>
-      </div>
-      <div class="rh-use-grid">
-        <article><h3>Glasses</h3><p>See the next step and ask Aero for help without picking up a phone.</p><a class="rh-link" href="/devices/#glasses">See the concept</a></article>
-        <article><h3>Wearables</h3><p>Explore whether watch signals and check-ins you share can make reminders better timed.</p></article>
-        <article><h3>Neural input</h3><p>Study deliberate choices from scalp EEG for hands-free input.</p><a class="rh-link" href="/research/bci/">Read the work</a></article>
-        <article><h3>Personal robots</h3><p>Longer term, hand off an approved physical task and see what the robot plans to do.</p></article>
-      </div>
-      <p class="rh-quiet">Device and wellbeing concepts are in research. You decide what to share and what Aero can do.</p>
-    </div>
-  </section>
-
-  <section class="rh-research" aria-labelledby="home-research-title" data-rx-reveal>
-    <div class="rh-wrap rh-section">
-      <div class="rh-section-head">
-        <div><p class="rh-label">Rexzen Research</p><h2 id="home-research-title">Studies and releases</h2></div>
-        <p>World models, learning, and new ways to interact with an agent.</p>
-      </div>
-      <div class="rx-project-list">
-        <article class="rx-project-row">
-          <div><h3><a href="/research/bci/">Rexzen Neural</a></h3><p class="rx-project-status">EEG research</p></div>
-          <p>Design work on deliberate hands-free input.</p>
-          <a class="rx-link" href="/research/bci/">Explore Neural</a>
-        </article>
-        <article class="rx-project-row">
-          <div><h3><a href="/rex-wm/">Rex-WM Micro</a></h3><p class="rx-project-status">Released software</p></div>
-          <p>A small CPU model that learns to adjust its motion predictions when simulated dynamics change.</p>
-          <a class="rx-link" href="/rex-wm/#release">Source and project</a>
-        </article>
-      </div>
-      <a class="rh-link rh-section-link" href="/research/">All research and manuscripts</a>
-    </div>
-  </section>
-
-  <section class="rh-wrap rh-section rh-devices" aria-labelledby="home-neural-title" data-rx-reveal>
-    <div>
-      <p class="rh-label">Rexzen Neural</p>
-      <h2 id="home-neural-title">The D4096 cap</h2>
-      <p>A cap-style digital prototype for deliberate neural input, designed as part of the Aero ecosystem.</p>
-      <a class="rh-link rh-section-link" href="/research/bci/dense-4096/">Explore the prototype</a>
-    </div>
-    <figure>
-      <img src="/research/bci/dense-4096/black-cap-array.webp" width="1152" height="810" loading="lazy" decoding="async" alt="Digital model of the D4096 cap showing its proposed electrode array">
-      <figcaption>D4096 / Digital design</figcaption>
-    </figure>
   </section>
 </main>
