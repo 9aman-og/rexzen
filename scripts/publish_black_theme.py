@@ -64,6 +64,12 @@ def publish(site: Path) -> None:
     for file, markup in edits.items():
         file.write_text(markup, encoding="utf-8", newline="\n")
 
+    # Content-address the home stylesheet so the new layout replaces cached CSS.
+    home = site / "index.html"
+    revision = hashlib.sha256((SOURCE / "home.css").read_bytes()).hexdigest()[:12]
+    home.write_text(home.read_text().replace('href="/assets/site/rexzen-home.css"',
+                    f'href="/assets/site/rexzen-home.css?v={revision}"'),encoding="utf-8",newline="\n")
+
     # Remove obsolete generated campaigns and fictional interface marketing.
     retired = {
         "images/2piarc-aero-hero.webp", "images/2piarc-aero-hero-720.webp",
