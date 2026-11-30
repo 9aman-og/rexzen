@@ -15,16 +15,15 @@ TITLE = "Reusing actuator maps in a changing simulator"
 URL = "https://rexzen.si" + ROUTE
 ASSETS = {"index.html", "study.css", "results.json"}
 SOURCE = Path(__file__).resolve().parents[1] / "public-research" / "actuator-map-reuse"
-HOME_MARKER = '<div class="rx-project-list">'
+HOME_MARKER = '<div class="rh-research-links">'
 RESEARCH_MARKER = '<section class="rx-research rx-page" aria-labelledby="research-work">'
 EOS_MARKER = '<a class="text-link" href="#status">Research status</a>'
 
 
 HOME_STUDY = f"""
-        <article class="rx-project-row">
-          <div><h3><a href="{ROUTE}">{escape(TITLE)}</a></h3><p class="rx-project-status">New research note</p></div>
-          <p>In a 3D simulation, combining known repairs kept redundant maps out of the library. Verification still cost time and payoff.</p>
-          <a class="rx-link" href="{ROUTE}">Read the study</a>
+        <article data-rx-reveal>
+          <h3><a href="{ROUTE}">{escape(TITLE)}</a></h3>
+          <p>A simulation study on how a controller reuses past repairs when motion changes.</p>
         </article>"""
 
 RESEARCH_STUDY = f"""
