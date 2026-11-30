@@ -9,13 +9,14 @@ from urllib.parse import urlsplit, unquote
 
 ROUTE='/research/bci/'
 CANONICAL='https://rexzen.si'+ROUTE
-ASSETS = ('index.html','technical.html','demo.html','wearable.svg','electrodes.svg','architecture.svg',
+ASSETS = ('index.html','technical.html','neural.css','wearable.svg','electrodes.svg','architecture.svg',
           'Rexzen-Neural-R0.pdf','Rexzen-Neural-R0-source.zip','benchmark.json','evidence.json')
+RELATED = {'dense-4096/', 'dense-4096/d4096-render.webp'}
 INSERT = '''
 <section class="section wrap" id="neural-r0" aria-labelledby="neural-r0-title">
   <p class="eyebrow">Neural research</p>
   <h2 id="neural-r0-title">Rexzen Neural R0</h2>
-  <p>An offline EEG study, electrode-design notes and an interactive control prototype.</p>
+  <p>Wearable EEG design and an offline benchmark on public recordings.</p>
   <p><a href="/research/bci/">Explore Rexzen Neural R0</a></p>
 </section>
 '''
@@ -36,7 +37,7 @@ def publish(release,root):
     if route.exists() or route.is_symlink() or index.is_symlink() or sitemap.is_symlink():
         raise ValueError('expected an unused route and standard Pages files')
     seen={p.name for p in src.iterdir()}
-    archived={'Rexzen-Neural-Investor.pptx'}
+    archived={'Rexzen-Neural-Investor.pptx', 'demo.html'}
     if seen!=set(ASSETS)|archived: raise ValueError(f'release asset mismatch: {seen.symmetric_difference(set(ASSETS)|archived)}')
     for name in ASSETS:
         path=src/name
@@ -47,7 +48,7 @@ def publish(release,root):
                 url=urlsplit(link)
                 if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
                     continue
-                if unquote(url.path) not in ASSETS:
+                if unquote(url.path) not in ASSETS and unquote(url.path) not in RELATED:
                     raise ValueError(f'{name}: invalid relative asset {link}')
     research=index.read_text(encoding='utf-8')
     urls=sitemap.read_text(encoding='utf-8')

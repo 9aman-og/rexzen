@@ -11,7 +11,7 @@
 <li><strong>Build first:</strong> reusable 16-channel dev acquisition, two short lists of actions, phone-local signal processing, touch/switch fallback, and a clear hardware off state. Fresh user confirmation commits a proposed action. No passive background decoding.</li>
 <li><strong>Test in parallel:</strong> 8 / 16 / 32 sensor utility, dry contact and reference stability, day-to-day transfer and the utility of EEG relative to a conventional button, voice or eye-gaze control. A 32-channel research option is not a claim that 32 is better.</li>
 <li><strong>Research only:</strong> decoding unseen imagined sentences. At launch, longer requests would be <em>composed</em> from confirmed words/choices or typed, not inferred from inner speech. No claim of parity or superiority to invasive speech BCIs. No release of live competitive game controls or robot actuation.</li>
-<li><strong>What is real today:</strong> an offline experiment on public EEG, a browser replay of the interaction and the technical package. No field results, regulatory clearance, margin, supplier readiness or customer traction is implied.</li>
+<li><strong>What is available today:</strong> an offline experiment on public EEG and the engineering package. Neither provides evidence of wearable performance or clearance for human use.</li>
 </ul>
 <h2>01 / The performance boundary</h2>
 <table>
@@ -217,7 +217,7 @@
 </tr>
 <tr>
 <td>Chess</td>
-<td>Pick between a few legal destinations; app board state restricts legal moves, validates state version/rules and asks for confirmation. The replay offers a legal opening move from a fixed initial board.</td>
+<td>Pick between a few legal destinations. Any implementation should validate the board state and legal moves, then ask for confirmation.</td>
 <td>Start with a board in the app; no external engine assistance in competitive play. Gaze/touch benchmark and fallback. Record correct moves per minute including undo.</td>
 </tr>
 <tr>
@@ -245,7 +245,7 @@
 <tbody>
 <tr>
 <td>PhysioNet EEGMMIDB, ODC Attribution v1.0</td>
-<td>Shipped R0 replay benchmark and manifest.<sup><a href="#src-1">[1]</a></sup></td>
+<td>R0 offline benchmark and data manifest.<sup><a href="#src-1">[1]</a></sup></td>
 <td>Not cross-day nor Rexzen sensors. No redistribution of EEG here.</td>
 </tr>
 <tr>

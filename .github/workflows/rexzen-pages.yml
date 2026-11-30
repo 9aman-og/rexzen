@@ -19,6 +19,7 @@ on:
       - public-research/bci/**
       - public-research/dense-4096/**
       - public-research/actuator-map-reuse/**
+      - site-presentation/**
   pull_request:
     branches: [main]
     paths:
@@ -29,6 +30,8 @@ on:
       - public-research/bci/**
       - public-research/dense-4096/**
       - public-research/actuator-map-reuse/**
+      - site-presentation/**
+      - scripts/*home_refresh.py
       - scripts/*d4096*
       - scripts/*eos_research.py
       - scripts/publish_bci_research.py
@@ -69,6 +72,7 @@ jobs:
           git diff --exit-code -- public-research/dense-4096/coverage-results.json public-research/dense-4096/density-evidence.svg
           python3 scripts/test_publish_dense_experience.py
           python3 scripts/test_publish_eos_research.py
+          python3 scripts/test_publish_home_refresh.py
       - name: Prepare and check the public website
         shell: bash
         run: |
@@ -366,6 +370,7 @@ jobs:
           node --check apps/assistant/notebook-backups.js
           node --check apps/assistant/assistant.js
           python3 scripts/build-apps.py
+          python3 scripts/publish_home_refresh.py _root_site
           python3 scripts/publish_eos_research.py _root_site
       - name: Set up Java for Android Aero
         uses: actions/setup-java@v4
@@ -482,6 +487,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_aero_*.py'
           python3 tests/build-public-base.py
           python3 scripts/build-apps.py
+          python3 scripts/publish_home_refresh.py _root_site
           python3 scripts/publish_eos_research.py _root_site
       - uses: actions/setup-java@v4
         with:

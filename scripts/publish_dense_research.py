@@ -50,7 +50,10 @@ def publish(release,site):
     if h.count('</main>')!=1 or overview.count('</main>')!=1 or x.count('</urlset>')!=1 or 'id="dense-4096"' in h or URL in x:raise ValueError('incompatible parent HTML or sitemap')
     loc.mkdir()
     for n,provided in SOURCE_NAMES.items():shutil.copyfile(source/provided,loc/n)
-    idx.write_text(h.replace('</main>',DISCOVERY+'</main>',1),encoding='utf-8',newline='\n')
+    if 'id="neural-density"' not in h:
+        idx.write_text(h.replace('</main>',DISCOVERY+'</main>',1),encoding='utf-8',newline='\n')
+    elif 'href="dense-4096/"' not in h:
+        raise ValueError('the Neural feature is missing its D4096 study link')
     if overview.count(R0_DISCOVERY)==1:
         overview=overview.replace(R0_DISCOVERY,R0_DISCOVERY+'\n'+D4096_DISCOVERY,1)
     else:
