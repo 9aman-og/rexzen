@@ -1,12 +1,13 @@
 """Keep device concepts and app links in scope during the homepage refresh."""
 
 from pathlib import Path
+import hashlib
 import re
 import tempfile
 import unittest
 
 from publish_bci_research import ASSETS, publish as publish_neural
-from publish_home_refresh import DESIGN, Links, MODEL, PACK, STYLES, publish
+from publish_home_refresh import DESIGN, HERO_ART, HERO_SHA256, Links, MODEL, PACK, STYLES, publish
 
 
 class SiteRefresh(unittest.TestCase):
@@ -14,6 +15,8 @@ class SiteRefresh(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             site = Path(name)
             for ref in Links((DESIGN / "home.html").read_text(encoding="utf-8")).paths:
+                if ref.startswith("#") or ref == HERO_ART:
+                    continue
                 relative = ref.split("#", 1)[0].lstrip("/")
                 path = site / (relative + "index.html" if relative.endswith("/") else relative)
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,6 +33,8 @@ class SiteRefresh(unittest.TestCase):
                 path.write_text(doc, encoding="utf-8")
             publish(site)
             self.assertTrue((site / STYLES.lstrip("/")).is_file())
+            poster = site / HERO_ART.lstrip("/")
+            self.assertEqual(hashlib.sha256(poster.read_bytes()).hexdigest(), HERO_SHA256)
             home = (site / "index.html").read_text(encoding="utf-8")
             self.assertIn("Make humans", home)
             self.assertIn("<footer>Public links</footer>", home)
