@@ -18,6 +18,7 @@ on:
       - package.json
       - public-research/bci/**
       - public-research/dense-4096/**
+      - public-research/actuator-map-reuse/**
   pull_request:
     branches: [main]
     paths:
@@ -25,8 +26,12 @@ on:
       - aero-apps-source.manifest.json
       - aero-apps-source.*.b64
       - android/**
+      - public-research/bci/**
       - public-research/dense-4096/**
+      - public-research/actuator-map-reuse/**
       - scripts/*d4096*
+      - scripts/*eos_research.py
+      - scripts/publish_bci_research.py
       - scripts/publish_dense_research.py
       - scripts/test_publish_dense_experience.py
   workflow_dispatch:
@@ -62,6 +67,7 @@ jobs:
           node scripts/build-d4096-evidence.mjs
           git diff --exit-code -- public-research/dense-4096/coverage-results.json public-research/dense-4096/density-evidence.svg
           python3 scripts/test_publish_dense_experience.py
+          python3 scripts/test_publish_eos_research.py
       - name: Prepare and check the public website
         shell: bash
         run: |
@@ -344,6 +350,9 @@ jobs:
                   assert path.parts[0] in {'apps', 'backend', 'scripts', 'tests', 'android', 'training', 'firmware', 'LICENSES'} or entry.filename in {'package.json', 'AEROBOOK.md', 'AERO-ASSISTANT.md', 'THIRD_PARTY.md', '.gitignore'}
                   assert not stat.S_ISLNK(entry.external_attr >> 16)
                   assert entry.file_size < large_files.get(path.as_posix(), 1000000)
+                  # Use the tracked research publishers, not their older copies in the app backup.
+                  if entry.filename in {'scripts/publish_bci_research.py', 'scripts/publish_dense_research.py'}:
+                      continue
                   destination = Path(entry.filename)
                   destination.parent.mkdir(parents=True, exist_ok=True)
                   destination.write_bytes(source.read(entry))
@@ -356,6 +365,7 @@ jobs:
           node --check apps/assistant/notebook-backups.js
           node --check apps/assistant/assistant.js
           python3 scripts/build-apps.py
+          python3 scripts/publish_eos_research.py _root_site
       - name: Set up Java for Android Aero
         uses: actions/setup-java@v4
         with:
@@ -456,6 +466,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_aero_*.py'
           python3 tests/build-public-base.py
           python3 scripts/build-apps.py
+          python3 scripts/publish_eos_research.py _root_site
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Reusing actuator maps in a changing simulator | Rexzen Research</title>
+  <meta name="description" content="An EOS simulation study on composing actuator maps, checking returning repairs, and measuring the cost of verification.">
+  <link rel="canonical" href="https://rexzen.si/research/actuator-map-reuse/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reusing actuator maps in a changing simulator">
+  <meta property="og:description" content="Existing maps replaced redundant fits in 192 simulated cases. Checking those maps still cost time and reward.">
+  <meta property="og:url" content="https://rexzen.si/research/actuator-map-reuse/">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the study</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="/"><img src="/brand/rexzen-wordmark.svg" width="112" height="28" alt="Rexzen"></a>
+      <nav aria-label="Rexzen"><a href="/research/">Research</a><a href="/eos/">EOS</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="intro shell">
+      <p class="label">EOS research note <span aria-hidden="true">/</span> <time datetime="2026-11-30">30 November 2026</time></p>
+      <h1>Reusing actuator maps in a changing simulator</h1>
+      <p class="dek">When a controller’s commands stop having the expected effect, can it repair the problem with something it already knows?</p>
+      <p class="byline">Aman Agarwal · Rexzen</p>
+      <div class="actions"><a class="button" href="#results">Read the results</a><a class="data-link" href="results.json">Aggregate data (JSON)</a></div>
+    </header>
+    <section class="findings" aria-label="Key results">
+      <div class="shell scorecard">
+        <div><strong>192/192</strong><span>Ordered composition cases handled without storing a new map</span></div>
+        <div><strong>191/192</strong><span>Returning repairs that passed fresh checks</span></div>
+        <div><strong>43/64</strong><span>Approvals in the weakest routine test cell</span></div>
+      </div>
+    </section>
+    <article class="shell body">
+      <aside class="contents" aria-label="On this page">
+        <nav>
+          <p class="label">In this study</p>
+          <a href="#experiment">The experiment</a>
+          <a href="#checks">How the checks work</a>
+          <a href="#results">What we found</a>
+          <a href="#limits">What the checks missed</a>
+          <a href="#data">Data and source record</a>
+        </nav>
+      </aside>
+      <div class="article-copy">
+        <section id="experiment">
+          <h2>The experiment</h2>
+          <p>We simulated a controller moving a payload in three dimensions. The simulator keeps a thermal state that changes with each operation, so the plant isn't reset when the controller runs a test. Sometimes an actuator swaps axes or reverses a direction. Sometimes the actuator is fine and the camera is wrong. An unexpected observation does not tell the controller which case it is in.</p>
+          <p>All five methods started with the same learned nominal controller within each of three seeded cohorts. We compared a library that could combine known actuator maps with a primitive-only library, a fixed library that could not add new maps, an unrestricted fit that still had to pass the same checks, and a fit that was used without those checks.</p>
+        </section>
+        <section id="checks">
+          <h2>How the checks work</h2>
+          <p>An actuator map describes how the issued three-axis command translates into motion. To estimate it, the controller sends randomly signed commands along one axis at a time and measures the displacement. It compares the estimate with known maps and their ordered two-map products. The order matters: swapping <i>x</i> and <i>y</i> before swapping <i>y</i> and <i>z</i> is not the same as doing it the other way round.</p>
+          <ol class="stages">
+            <li><strong>Discover</strong><span>Use 240 probes to choose a known map, a composition, a refinement, a new fit, or no repair.</span></li>
+            <li><strong>Confirm</strong><span>Freeze the proposed correction. Issue 240 new probes through that exact correction and check whether motion is back near nominal.</span></li>
+            <li><strong>Compare</strong><span>Use 256 transfers to compare the correction with nominal in randomized blocks. Withhold a correction if the estimated payoff falls below the tolerance.</span></li>
+            <li><strong>Evaluate</strong><span>Score 96 fresh transfers. Only a checked extension enters the durable library. A returning repair has to pass fresh checks.</span></li>
+          </ol>
+          <details>
+            <summary>Statistical assumptions</summary>
+            <p>On a clean, stationary discovery stage, the command sign is independently randomized after the axis and calibrated gain are known. With gain <i>g</i>, sign <i>U</i> and metered displacement residual <i>r</i>, the score <i>gUr</i> has conditional mean <i>g</i><sup>2</sup> times the corresponding map entry if the additive disturbance is sign-independent. The scheduled test assumes componentwise residual bounds of 0.048 after the ambient correction. In confirmation the estimand is an entry of the true map composed with the frozen correction.</p>
+            <p>A Gaussian-mixture confidence sequence bounds each entry using the accumulated signed scores and squared gains. Allocating error across nine entries, two stages and four scheduled investigations controls the chance of excluding any lawful fixed value at 0.05 per simulated lifetime under these assumptions. That guarantee does not cover an uncalibrated instrument, a map changing during a stage, or arbitrary additional tests. The randomized payoff comparison is a separate empirical veto, not a guarantee on future reward.</p>
+          </details>
+        </section>
+        <section id="results">
+          <h2>What we found</h2>
+          <p>In the 192 attempts designed to call for an ordered composition, the full library combined maps it already had. It stored no new ones. The primitive-only library stored a fitted map in all 192 cases. Those fits were redundant relative to the larger library, but the result says nothing about total memory use.</p>
+          <p>All 192 repairs for a turn outside the catalog were preserved. When the same turn returned after another regime, the controller proposed the exact cached correction every time. Fresh confirmation and payoff checks passed in 191 of the 192 returns. In 192 attempts near the reuse boundary, it withheld the repair.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Paired differences in simulator payoff</caption>
+              <thead><tr><th scope="col">Comparison</th><th scope="col">Mean</th><th scope="col">95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Unknown turns vs. a fixed library with idle fallback, evaluation only</th><td>+0.24261</td><td>[0.24014, 0.24501]</td></tr>
+                <tr><th scope="row">Same unknown turns vs. fixed library, including checks</th><td>+0.03999</td><td>[0.03946, 0.04049]</td></tr>
+                <tr><th scope="row">All tested regimes vs. unrestricted fitting, including checks</th><td>−0.00143</td><td>[−0.00153, −0.00133]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Payoff is in simulator units per transfer or probe, with checks included where noted. Intervals resample paired paths within three fixed fit cohorts. They do not estimate generalization to other controllers or environments.</p>
+          <p>The costs were real even inside the simulator. We used the same probe schedule on return and saved a library entry, not an assay. The weakest routine approval cell passed 43 of 64 repairs, below the preset 75% target. Averaged across all tested regimes and stages, the full library earned less than unrestricted fitting.</p>
+        </section>
+        <section id="limits">
+          <h2>What the checks missed</h2>
+          <p>A shared measurement artifact could fool both discovery and confirmation. The payoff comparison rejected every such case tested, and every deliberately large change made between confirmation and the payoff check. Neither result tells us how often a smaller shift would slip through.</p>
+          <p>In a separate follow-up, a correction issuing exactly the same commands as nominal did not need a randomized comparison against nominal, but still needed fresh confirmation. When we deliberately switched the actuator after those checks, all 288 approved corrections in the exact-match condition were out of scope. The checks measured the old actuator. The controller had no way to detect the later switch.</p>
+          <p>These are controlled software experiments. They do not establish physical safety or show that the method can discover arbitrary dynamics. The next useful result would be to detect a change after approval without paying for continuous full rechecks.</p>
+        </section>
+        <section id="data">
+          <h2>Data and source record</h2>
+          <p>We replayed 15,360 method-by-investigation records and 12,779,520 operation frames locally. The data file includes counts, paired contrasts and checksums identifying the original readouts. This release contains aggregates, not raw trajectories or an independent replication.</p>
+          <p><a class="data-link" href="results.json">Read the aggregate results (JSON)</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell"><span>Rexzen Research</span><a href="/research/">All research</a></div></footer>
+</body>
+</html>

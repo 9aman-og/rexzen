@@ -10,13 +10,13 @@ from urllib.parse import urlsplit, unquote
 ROUTE='/research/bci/'
 CANONICAL='https://rexzen.si'+ROUTE
 ASSETS = ('index.html','technical.html','demo.html','wearable.svg','electrodes.svg','architecture.svg',
-          'Rexzen-Neural-R0.pdf','Rexzen-Neural-Investor.pptx','Rexzen-Neural-R0-source.zip','benchmark.json','evidence.json')
+          'Rexzen-Neural-R0.pdf','Rexzen-Neural-R0-source.zip','benchmark.json','evidence.json')
 INSERT = '''
 <section class="section wrap" id="neural-r0" aria-labelledby="neural-r0-title">
-  <p class="eyebrow">Research release / Neural R0</p>
-  <h2 id="neural-r0-title">A discreet EEG wearable concept</h2>
-  <p>Proposed hardware, a reproducible offline EEG experiment, and a simulated control flow. This is not a product launch or a speech-decoding demonstration.</p>
-  <p><a href="/research/bci/">Explore Rexzen Neural R0 →</a></p>
+  <p class="eyebrow">Neural research</p>
+  <h2 id="neural-r0-title">Rexzen Neural R0</h2>
+  <p>An offline EEG study, electrode-design notes and an interactive control prototype.</p>
+  <p><a href="/research/bci/">Explore Rexzen Neural R0</a></p>
 </section>
 '''
 
@@ -36,7 +36,8 @@ def publish(release,root):
     if route.exists() or route.is_symlink() or index.is_symlink() or sitemap.is_symlink():
         raise ValueError('expected an unused route and standard Pages files')
     seen={p.name for p in src.iterdir()}
-    if seen!=set(ASSETS): raise ValueError(f'release asset mismatch: {seen.symmetric_difference(ASSETS)}')
+    archived={'Rexzen-Neural-Investor.pptx'}
+    if seen!=set(ASSETS)|archived: raise ValueError(f'release asset mismatch: {seen.symmetric_difference(set(ASSETS)|archived)}')
     for name in ASSETS:
         path=src/name
         if not path.is_file() or path.is_symlink() or not path.stat().st_size:
@@ -50,7 +51,7 @@ def publish(release,root):
                     raise ValueError(f'{name}: invalid relative asset {link}')
     research=index.read_text(encoding='utf-8')
     urls=sitemap.read_text(encoding='utf-8')
-    if any(x in research for x in (ROUTE, 'id="neural-r0"')) or research.count('</main>')!=1:
+    if 'id="neural-r0"' in research or research.count('</main>')!=1:
         raise ValueError('unexpected research-index structure')
     if CANONICAL in urls or urls.count('</urlset>')!=1:
         raise ValueError('unexpected sitemap structure')
