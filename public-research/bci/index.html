@@ -5,83 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151a24">
   <title>Rexzen Neural | EEG research</title>
-  <meta name="description" content="Two electroencephalography designs from Rexzen: the Neural R0 wearable and the D4096 instrument. Read the engineering notes and offline EEG evidence.">
+  <meta name="description" content="Rexzen Neural explores deliberate hands-free input. See the black D4096 cap concept and its proposed contact layout.">
   <link rel="canonical" href="https://rexzen.si/research/bci/">
   <link rel="icon" href="/brand/rexzen-favicon.svg">
   <link rel="stylesheet" href="neural.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rexzen Neural | EEG research">
-  <meta property="og:description" content="Wearable EEG design, contact engineering and results from public recordings.">
+  <meta property="og:description" content="A wearable EEG design for deliberate hands-free input.">
   <meta property="og:url" content="https://rexzen.si/research/bci/">
-  <meta property="og:image" content="https://rexzen.si/research/bci/dense-4096/d4096-social.jpg">
+  <meta property="og:image" content="https://rexzen.si/research/bci/dense-4096/black-cap-shell.webp">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="shell top-inner">
       <a href="/" aria-label="Rexzen home"><img src="/brand/rexzen-wordmark.svg" width="114" height="28" alt="Rexzen"></a>
-      <nav aria-label="Research navigation"><a href="/research/">Research</a><a href="#files">Files</a></nav>
+      <nav aria-label="Research navigation"><a href="/research/">Research</a><a href="dense-4096/">D4096</a></nav>
     </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
-      <div class="shell grid">
+      <div class="shell grid" data-rx-entrance>
         <div>
           <p class="eyebrow">Rexzen Research / Neural</p>
-          <h1 id="page-title">EEG as an input to software.</h1>
-          <p class="lead">We study whether scalp EEG can provide a useful, deliberate input. Getting a clean signal and knowing when to ignore it come before decoding.</p>
-          <div class="actions"><a class="button" href="#evidence">Read the evidence</a><a class="text-link" href="technical.html">R0 engineering report</a></div>
-          <p class="status">Research designs. No tests on Rexzen hardware.</p>
+          <h1 id="page-title">Rexzen Neural</h1>
+          <p class="lead">A cap concept for a new way to make a choice without using your hands.</p>
+          <div class="actions"><a class="button" href="dense-4096/">Explore D4096</a><a class="text-link" href="#neural-density">Contact layout</a></div>
         </div>
         <figure>
-          <div class="panel"><img src="wearable.svg" alt="Engineering drawing of the proposed Neural R0 cap liner and its removable electronics" fetchpriority="high"></div>
-          <figcaption>Neural R0 proposed assembly. Illustration only.</figcaption>
+          <div class="panel"><img src="dense-4096/black-cap-shell.webp" width="1152" height="810" alt="Black D4096 cap with its outer shell fitted" fetchpriority="high"></div>
+          <figcaption>D4096 / Concept render</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="shell section" id="evidence" aria-labelledby="evidence-title">
-      <div class="split">
-        <div>
-          <p class="eyebrow">01 / Offline evidence</p>
-          <h2 id="evidence-title">What the recordings show.</h2>
-          <p>We used a fixed subset of public EEG recordings to test a two-class motor imagery task. A covariance classifier trained on the 16-site subset reached 63.4% mean balanced accuracy when evaluated on held-out runs within each participant.</p>
-          <p class="muted">That result does not measure the proposed cap. It does not show continuous command control, performance on new users, or speech decoding.</p>
-        </div>
-        <dl class="bench" aria-label="Offline benchmark">
-          <div><dt>Participants</dt><dd>16</dd></div>
-          <div><dt>Labeled trials</dt><dd>720</dd></div>
-          <div><dt>16-site covariance classifier</dt><dd>63.4%</dd></div>
-          <div><dt>Same pipeline, shuffled labels</dt><dd>49.6%</dd></div>
-        </dl>
-      </div>
-      <a class="text-link next" href="benchmark.json">Download benchmark results (JSON)</a>
-    </section>
-
-    <section class="density" id="neural-density" aria-labelledby="density-title">
+    <section class="density" id="neural-density" aria-labelledby="density-title" data-rx-reveal>
       <div class="shell section grid">
         <figure>
-          <img src="dense-4096/d4096-render.webp" width="993" height="694" alt="Digital model of the D4096 scalp cap with densely spaced electrode contacts" loading="lazy" decoding="async">
-          <figcaption>D4096 digital design, not a photograph of a built device.</figcaption>
+          <img src="dense-4096/black-cap-array.webp" width="1152" height="810" alt="Black D4096 cap with the cover removed to show contact positions" loading="lazy" decoding="async">
+          <figcaption>D4096 / Contact layout</figcaption>
         </figure>
         <div>
-          <p class="eyebrow">02 / Electrode engineering</p>
-          <h2 id="density-title">D4096: more contacts, an open question.</h2>
-          <p>D4096 is a separate, higher-density design with 4,096 proposed contacts. We modeled contact failures and signal routing to see what the design would have to get right. Whether more contacts improve useful coverage still needs a physical comparison.</p>
-          <a class="text-link next" href="dense-4096/">Read the D4096 study <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">D4096</p>
+          <h2 id="density-title">Under the cover</h2>
+          <p>4,096 proposed contact positions. The wearable is still a design.</p>
+          <a class="text-link next" href="dense-4096/">View the design <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <section class="shell section files" id="files" aria-labelledby="files-title">
-      <div><p class="eyebrow">03 / Source material</p><h2 id="files-title">Inspect the R0 release.</h2></div>
-      <ul>
-        <li><a href="technical.html">Engineering report</a><span>Hardware design, evaluation, and limitations</span></li>
-        <li><a href="Rexzen-Neural-R0.pdf">Engineering report (PDF)</a><span>Printable copy</span></li>
-        <li><a href="Rexzen-Neural-R0-source.zip">Source and benchmark code (ZIP)</a><span>Research files, not raw EEG</span></li>
-        <li><a href="evidence.json">Evidence record (JSON)</a><span>Sources and what each supports</span></li>
-      </ul>
-    </section>
   </main>
   <footer class="foot"><div class="shell top-inner"><span>Rexzen Research</span><a href="/research/">All research</a></div></footer>
 </body>

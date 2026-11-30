@@ -32,6 +32,11 @@ on:
       - public-research/actuator-map-reuse/**
       - site-presentation/**
       - scripts/*home_refresh.py
+      - scripts/publish_black_theme.py
+      - scripts/publish_neural_ecosystem.py
+      - scripts/test-aero-auth-reachability.mjs
+      - apps/aero/aero-auth.js
+      - apps/aero/auth-flow.js
       - scripts/*d4096*
       - scripts/*eos_research.py
       - scripts/publish_bci_research.py
@@ -73,6 +78,7 @@ jobs:
           python3 scripts/test_publish_dense_experience.py
           python3 scripts/test_publish_eos_research.py
           python3 scripts/test_publish_home_refresh.py
+          node --test scripts/test-aero-auth-reachability.mjs
       - name: Prepare and check the public website
         shell: bash
         run: |
@@ -356,7 +362,8 @@ jobs:
                   assert not stat.S_ISLNK(entry.external_attr >> 16)
                   assert entry.file_size < large_files.get(path.as_posix(), 1000000)
                   # Use the tracked research publishers, not their older copies in the app backup.
-                  if entry.filename in {'scripts/publish_bci_research.py', 'scripts/publish_dense_research.py'}:
+                  if entry.filename in {'scripts/publish_bci_research.py', 'scripts/publish_dense_research.py',
+                                        'apps/aero/aero-auth.js', 'apps/aero/auth-flow.js'}:
                       continue
                   destination = Path(entry.filename)
                   destination.parent.mkdir(parents=True, exist_ok=True)
@@ -371,7 +378,9 @@ jobs:
           node --check apps/assistant/assistant.js
           python3 scripts/build-apps.py
           python3 scripts/publish_home_refresh.py _root_site
+          python3 scripts/publish_neural_ecosystem.py _root_site
           python3 scripts/publish_eos_research.py _root_site
+          python3 scripts/publish_black_theme.py _root_site
       - name: Set up Java for Android Aero
         uses: actions/setup-java@v4
         with:
@@ -488,7 +497,9 @@ jobs:
           python3 tests/build-public-base.py
           python3 scripts/build-apps.py
           python3 scripts/publish_home_refresh.py _root_site
+          python3 scripts/publish_neural_ecosystem.py _root_site
           python3 scripts/publish_eos_research.py _root_site
+          python3 scripts/publish_black_theme.py _root_site
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

@@ -73,6 +73,7 @@ async function load(){
   try{
     viewer=lib.createViewer(stage,points,staticView);
     stage.dataset.renderer='3d';control.hidden=false;label.textContent='Drag to rotate · use buttons to change view';
+    mode(stage.dataset.view==='shell'?'shell':'array');
     for(const btn of control.querySelectorAll('[data-view]'))btn.addEventListener('click',()=>mode(btn.dataset.view));
     for(const btn of control.querySelectorAll('[data-camera]'))btn.addEventListener('click',()=>{
       if(!viewer)return;

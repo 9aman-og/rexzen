@@ -75,16 +75,16 @@ export function createViewer(stage, points, fail){
   const liner=new THREE.Group(); const cover=new THREE.Group(); const trim=new THREE.Group();
   scene.add(liner,cover,trim);
   const capEdge=Math.acos(Math.min(...points.map(p=>p.z))/R)+.01;
-  liner.add(skin(.986,()=>capEdge,steel('#242d40',.61,.41)));
+  liner.add(skin(.986,()=>capEdge,steel('#222224',.61,.41)));
   const etch=steel('#555f76',.58,.44);const slip=steel('#2b3950',.56,.44);
   for(const v of [.29,.56,.87,1.13,1.33]) liner.add(ring(.989,v,.002,slip));
-  liner.add(ring(1.012,capEdge-.008,.013,etch),ring(1.026,1.534,.017,steel('#111824',.47,.2)));
+  liner.add(ring(1.012,capEdge-.008,.013,etch),ring(1.026,1.534,.017,steel('#151517',.47,.2)));
   for(let j=0;j<8;j++){
     const ph=j*TAU/8;
     liner.add(curve(sampled(53,u=>polar(.991,.08+u*1.45,ph)),.003,etch));
   }
 
-  const material=steel('#333c4d',.87,.21);material.bumpMap=weave();material.bumpScale=.018;
+  const material=steel('#18181a',.89,.15);material.bumpMap=weave();material.bumpScale=.018;
   const coverEdge=a=>1.553+.078*(1-Math.cos(a))*.5;
   cover.add(skin(1.048,coverEdge,material));
   const stitch=steel('#5d687e',.8,.16);
@@ -92,8 +92,8 @@ export function createViewer(stage, points, fail){
   for(const a of [-2.65,-1.62,-.71,.71,1.62,2.65]){
     cover.add(curve(sampled(57,u=>polar(1.05,.12+u*1.406,a)),.003,stitch));
   }
-  trim.add(visor(steel('#283345',.81,.16)));
-  trim.add(ring(1.024,1.595,.019,steel('#111722',.5,.29)));
+  trim.add(visor(steel('#1e1e20',.83,.15)));
+  trim.add(ring(1.024,1.595,.019,steel('#141416',.5,.29)));
   const pods=new THREE.Group(); trim.add(pods);
   for(const a of [1.65,-1.65,2.95]){
     const g=new THREE.Group();g.position.set(Math.sin(a)*1.009,-.06,Math.cos(a)*1.009);g.rotation.y=a;pods.add(g);

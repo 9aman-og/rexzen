@@ -31,7 +31,7 @@ class SiteRefresh(unittest.TestCase):
             publish(site)
             self.assertTrue((site / STYLES.lstrip("/")).is_file())
             home = (site / "index.html").read_text(encoding="utf-8")
-            self.assertIn("Pick up where", home)
+            self.assertIn("Make humans", home)
             self.assertIn("<footer>Public links</footer>", home)
             self.assertIn("/aero/download/", home)
             for page in ("store", "vision"):

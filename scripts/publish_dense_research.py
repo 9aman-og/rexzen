@@ -9,7 +9,7 @@ ASSETS=(
     'index.html','engineering.html','rexzen-d4096.pdf','rexzen-d4096-source.zip',
     'electrode-map.csv','topology.svg','signal-path.svg','bench-model.json','visual-study.json','sources.json',
     'd4096.css','d4096-page.mjs','d4096-gate.mjs','d4096-viewer.mjs','density-evidence.svg',
-    'coverage-results.json','d4096-render.webp','d4096-social.jpg',
+    'coverage-results.json','d4096-render.webp','d4096-social.jpg','black-cap-shell.webp','black-cap-array.webp',
     'three.module.min.js','three.core.min.js','THREE-LICENSE.txt',
 )
 SOURCE_NAMES={name: 'experience.html' if name=='index.html' else name for name in ASSETS}

@@ -11,12 +11,12 @@ ROUTE='/research/bci/'
 CANONICAL='https://rexzen.si'+ROUTE
 ASSETS = ('index.html','technical.html','neural.css','wearable.svg','electrodes.svg','architecture.svg',
           'Rexzen-Neural-R0.pdf','Rexzen-Neural-R0-source.zip','benchmark.json','evidence.json')
-RELATED = {'dense-4096/', 'dense-4096/d4096-render.webp'}
+RELATED = {'dense-4096/', 'dense-4096/black-cap-shell.webp', 'dense-4096/black-cap-array.webp'}
 INSERT = '''
 <section class="section wrap" id="neural-r0" aria-labelledby="neural-r0-title">
   <p class="eyebrow">Neural research</p>
   <h2 id="neural-r0-title">Rexzen Neural R0</h2>
-  <p>Wearable EEG design and an offline benchmark on public recordings.</p>
+  <p>See the black D4096 cap concept and its contact layout.</p>
   <p><a href="/research/bci/">Explore Rexzen Neural R0</a></p>
 </section>
 '''
