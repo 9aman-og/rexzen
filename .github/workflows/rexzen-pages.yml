@@ -48,6 +48,7 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -411,6 +412,21 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _root_site
           include-hidden-files: true
+      - name: Wait for the upload to appear in the Pages artifact index
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in {1..18}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --method GET -f "name=$PAGES_ARTIFACT" \
+              --jq 'any(.artifacts[]; .expired == false)' | grep -qx true; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The uploaded Pages artifact did not become visible in the workflow artifact index."
+          exit 1
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
