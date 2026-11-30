@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from base64 import b64decode
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -13,6 +15,9 @@ from urllib.parse import urlsplit
 DESIGN = Path(__file__).resolve().parents[1] / "site-presentation"
 STYLES = "/assets/site/rexzen-home.css"
 STYLES_LINK = f'<link rel="stylesheet" href="{STYLES}">'
+HERO_ART = "/images/rexzen-device-concepts.webp"
+HERO_SHA256 = "fb4b81b51010346e4bc5ac78c18bbb3a4d673f241fc2e0a3240167c6326bb2e5"
+SOCIAL_IMAGE = re.compile(r'(<meta (?:name|property)="(?:og|twitter):image" content=")[^"]+("\s*/?>)')
 PACK = "/assets/site/devices/aero-dock-fit-pack.zip"
 MODEL = "/assets/site/devices/aero-dock.glb"
 MAIN = re.compile(r"<main\b[^>]*>.*?</main>", re.DOTALL)
@@ -100,12 +105,18 @@ def publish(site: Path, design: Path = DESIGN) -> None:
     index, store, vision = [site / page for page in ("index.html", "store/index.html", "vision/index.html")]
     home = (design / "home.html").read_text(encoding="utf-8").strip()
     css = design / "home.css"
+    # The reviewed WebP is stored as text to match the repository's source transport.
+    hero = b64decode(b"".join((design / "device-concepts.webp.b64").read_bytes().split()), validate=True)
+    if hashlib.sha256(hero).hexdigest() != HERO_SHA256:
+        raise ValueError("Unexpected homepage concept image checksum")
     if one(MAIN, home, "homepage template").group() != home or not css.is_file():
         raise ValueError("Incomplete homepage source")
     for ref in Links(home).paths:
         parsed = urlsplit(ref)
         if parsed.scheme or parsed.netloc:
             raise ValueError(f"The homepage must use deployed Rexzen assets: {ref}")
+        if parsed.path == HERO_ART:
+            continue
         path = site / parsed.path.lstrip("/")
         if path.is_dir():
             path /= "index.html"
@@ -116,6 +127,7 @@ def publish(site: Path, design: Path = DESIGN) -> None:
     if STYLES in original or original.count("</head>") != 1:
         raise ValueError("Unexpected homepage head")
     updated = replace(original, one(MAIN, original, "live homepage"), home)
+    updated = SOCIAL_IMAGE.sub(lambda match: match[1] + "https://rexzen.si" + HERO_ART + match[2], updated)
     updated = updated.replace("</head>", STYLES_LINK + "</head>", 1)
 
     catalog = store.read_text(encoding="utf-8")
@@ -131,6 +143,9 @@ def publish(site: Path, design: Path = DESIGN) -> None:
 
     mirrors = text_mirrors(site, {"index": updated, "store": catalog, "vision": device})
     shutil.copyfile(css, site / STYLES.lstrip("/"))
+    poster = site / HERO_ART.lstrip("/")
+    poster.parent.mkdir(parents=True, exist_ok=True)
+    poster.write_bytes(hero)
     for path, value in {index: updated, store: catalog, vision: device, **mirrors}.items():
         path.write_text(value, encoding="utf-8", newline="\n")
     archive.unlink()
